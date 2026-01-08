@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aline Ferreira - Nail Designer & Manicure Profissional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* ============================================
+               CORES - Personalize aqui a paleta de cores
+               ============================================ */
+            --color-primary: #d4a5a5;
+            --color-secondary: #9b6b6b;
+            --color-accent: #c9a690;
+            --color-dark: #000000;
+            --color-light: #f5f5f5;
+            --color-white: #ffffff;
+            --color-text: #a5a5a5;
+            --color-text-light: #666666;
+            
+            /* ============================================
+               TIPOGRAFIA - Fontes e tamanhos
+               ============================================ */
+            --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-logo: 'Sacramento', cursive;
+            --font-heading: 'Playfair Display', serif;
+            
+            --font-size-xs: 0.75rem;      /* 12px */
+            --font-size-sm: 0.875rem;     /* 14px */
+            --font-size-base: 1rem;       /* 16px */
+            --font-size-md: 1.125rem;     /* 18px */
+            --font-size-lg: 1.3rem;       /* 20.8px */
+            --font-size-xl: 1.5rem;       /* 24px */
+            --font-size-2xl: 2rem;        /* 32px */
+            --font-size-3xl: 2.5rem;      /* 40px */
+            --font-size-4xl: 3rem;        /* 48px */
+            
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            
+            --line-height-tight: 1;
+            --line-height-normal: 1.6;
+            --line-height-relaxed: 1.8;
+            
+            /* ============================================
+               ESPAÇAMENTOS - Margins, Paddings, Gaps
+               ============================================ */
+            --spacing-xs: 0.5rem;         /* 8px */
+            --spacing-sm: 0.8rem;         /* 12.8px */
+            --spacing-md: 1rem;           /* 16px */
+            --spacing-lg: 1.5rem;         /* 24px */
+            --spacing-xl: 2rem;           /* 32px */
+            --spacing-2xl: 3rem;          /* 48px */
+            --spacing-3xl: 4rem;          /* 64px */
+            --spacing-4xl: 5rem;          /* 80px */
+            
+            --gap-sm: 1rem;
+            --gap-md: 1.5rem;
+            --gap-lg: 2rem;
+            
+            /* ============================================
+               LAYOUT - Larguras e alturas
+               ============================================ */
+            --container-max-width: 1200px;
+            --header-height: 70px;
+            --card-min-width: 280px;
+            --card-min-width-lg: 300px;
+            
+            /* ============================================
+               BORDAS E CANTOS
+               ============================================ */
+            --border-radius-sm: 10px;
+            --border-radius-md: 15px;
+            --border-radius-lg: 20px;
+            --border-radius-full: 50px;
+            --border-radius-circle: 50%;
+            
+            --border-width-thin: 1px;
+            --border-width-medium: 2px;
+            --border-width-thick: 3px;
+            --border-width-card: 4px;
+            --border-width-accent: 5px;
+            
+            /* ============================================
+               SOMBRAS
+               ============================================ */
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 5px 20px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 10px 30px rgba(155, 107, 107, 0.2);
+            --shadow-button: 0 5px 15px rgba(155, 107, 107, 0.3);
+            
+            /* ============================================
+               TRANSIÇÕES E ANIMAÇÕES
+               ============================================ */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.6s ease;
+            
+            /* ============================================
+               GRADIENTES
+               ============================================ */
+            --gradient-header: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            --gradient-light: linear-gradient(135deg, var(--color-light) 0%, #faf0f0 100%);
+            --gradient-card: linear-gradient(135deg, #fff 0%, #faf8f8 100%);
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background-color: var(--color-dark);
+            min-width: 280px;
+            word-break: break-word;
+        }
+
+        /* ============================================
+           HEADER E NAVEGAÇÃO
+           ============================================ */
+        header {
+            background: var(--gradient-header);
+            color: var(--color-white);
+            padding: var(--spacing-md) 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            letter-spacing: 1px;
+            font-family: var(--font-heading);
+        }
+
+        .logo img {
+            height: 45px;
+            width: 45px;
+            border-radius: var(--border-radius-circle);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--gap-lg);
+        }
+
+        .nav-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: color var(--transition-normal);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            margin-top: var(--header-height);
+            background: var(--color-dark);
+            padding: var(--spacing-4xl) var(--spacing-xl);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero div.img-logo {
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+            overflow: hidden;
+            background-color: var(--color-dark);
+            border-radius: var(--border-radius-circle);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 1 / 1;
+            user-select: none;
+        }
+
+        .hero div.img-logo img {
+            max-width: 50%;
+            border-radius: var(--border-radius-circle);
+            display: block;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .hero h1#name{
+            font-size: clamp(2.375rem, 1.1818rem + 5.0909vw, 5rem);
+            color: var(--color-light);
+            letter-spacing: 2px;
+            font-family: var(--font-logo);
+            font-weight: 200;
+            line-height: var(--line-height-tight);
+        }
+
+        .hero p#slogan {
+            font-size: var(--font-size-xs);
+            color: var(--color-accent);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .hero .subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .hero p {
+            font-size: var(--font-size-md);
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* ============================================
+           BOTÕES
+           ============================================ */
+        .cta-buttons {
+            display: flex;
+            gap: var(--gap-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1rem auto;
+        }
+
+        .btn {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border: none;
+            border-radius: var(--border-radius-full);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-button);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-secondary);
+            border: var(--border-width-medium) solid var(--color-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary);
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           SEÇÕES GERAIS
+           ============================================ */
+        section {
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: var(--font-size-3xl);
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-2xl);
+            position: relative;
+            padding-bottom: var(--spacing-md);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: var(--border-width-thick);
+            background: var(--color-accent);
+        }
+
+        /* ============================================
+           COMPETÊNCIAS / SERVIÇOS
+           ============================================ */
+        .competencias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
+            gap: var(--gap-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .competencia-card {
+            background: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+            border-top: var(--border-width-card) solid var(--color-primary);
+        }
+
+        .competencia-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .competencia-icon img {
+            margin-bottom: var(--spacing-md);
+            max-width: 38px;
+            width: 100%;
+        }
+
+        .competencia-card h3 {
+            color: var(--color-secondary);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .competencia-card p {
+            color: var(--color-text-light);
+            font-size: var(--font-size-sm);
+        }
+
+        /* ============================================
+           CURSOS E FORMAÇÃO
+           ============================================ */
+        .cursos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width-lg), 1fr));
+            gap: var(--gap-lg);
+        }
+
+        .curso-card {
+            background: var(--gradient-card);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-md);
+            border-left: var(--border-width-accent) solid var(--color-accent);
+            transition: transform var(--transition-normal);
+        }
+
+        .curso-card:hover {
+            transform: translateX(5px);
+        }
+
+        .curso-card h3 {
+            color: var(--color-secondary);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .curso-info {
+            color: var(--color-primary);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-xs);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .curso-local {
+            color: var(--color-text-light);
+            font-size: var(--font-size-sm);
+        }
+
+        /* ============================================
+           CONTATO
+           ============================================ */
+        .contato-content {
+            background: var(--gradient-light);
+            padding: var(--spacing-2xl);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contato-content p {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-light);
+        }
+
+        .contato-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--gap-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        p.contato-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-secondary);
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .contato-item a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .contato-item a:hover {
+            color: var(--color-primary);
+        }
+
+        .social-links {
+            margin-top: var(--spacing-xl);
+            display: flex;
+            justify-content: center;
+            gap: var(--gap-md);
+        }
+
+        .social-links img {
+            max-width: 28px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--color-secondary);
+            color: var(--color-white);
+            border-radius: var(--border-radius-circle);
+            text-decoration: none;
+            font-size: var(--font-size-xl);
+            transition: all var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background: var(--color-primary);
+            transform: scale(1.1);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-white);
+            text-align: center;
+            padding: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        footer p {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        footer .atribuicao,
+        footer .atribuicao a {
+            color: var(--color-text-light);
+            font-size: var(--font-size-xs);
+            text-decoration: none;
+        }
+
+        /* ============================================
+           RESPONSIVE - Mobile
+           ============================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero .subtitle {
+                font-size: var(--font-size-md);
+            }
+
+            .section-title {
+                font-size: var(--font-size-2xl);
+            }
+
+            .competencias-grid,
+            .cursos-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contato-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="nav-title">
+                <span>Aline Ferreira</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#competencias">Serviços</a></li>
+                <li><a href="#cursos">Formação</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="img-logo">
+                <img src="assets/only-logo-redondo.png" alt="Logo Aline Ferreira">
+            </div>
+            <h1 id="name">Aline Ferreira</h1>
+            <p id="slogan">Não faça drama, faça as unhas</p>
+            <p class="subtitle">Nail Designer & Especialista em Beleza</p>
+            <div class="cta-buttons">
+                <a href="#contato" class="btn btn-primary">Agendar Horário</a>
+                <a href="#competencias" class="btn btn-secondary">Conheça os Serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competências -->
+    <section id="competencias">
+        <h2 class="section-title">Serviços Especializados</h2>
+        <div class="competencias-grid">
+            <div class="competencia-card">
+                <div class="competencia-icon">
+                    <img src="assets/manicure-icone.png" alt="">
+                </div>
+                <h3>Manicure & Pedicure</h3>
+                <p>Cuidado completo com suas unhas, utilizando produtos de alta qualidade e técnicas profissionais</p>
+            </div>
+            <div class="competencia-card">
+                <div class="competencia-icon">
+                    <img src="assets/alongamento-unhas-icone.png" alt="">
+                </div>
+                <h3>Alongamento de Unhas</h3>
+                <p>Técnicas modernas de alongamento para unhas perfeitas e duradouras</p>
+            </div>
+            <div class="competencia-card">
+                <div class="competencia-icon">
+                    <img src="assets/esmalte-de-unhas-icone.png" alt="">
+                </div>
+                <h3>Blindagem & Esmaltação em Gel</h3>
+                <p>Proteção e beleza duradoura para suas unhas com acabamento impecável</p>
+            </div>
+            <div class="competencia-card">
+                <div class="competencia-icon">
+                    <img src="assets/sobrancelhas-icone.png" alt="" srcset="">
+                </div>
+                <h3>Design de Sobrancelhas</h3>
+                <p>Modelagem perfeita para valorizar seu olhar e harmonizar seu rosto</p>
+            </div>
+            <div class="competencia-card">
+                <div class="competencia-icon">
+                    <img src="assets/pes-icone.png" alt="">
+                </div>
+                <h3>Spa dos Pés</h3>
+                <p>Relaxamento e cuidados especiais para seus pés com tratamentos renovadores</p>
+            </div>
+            <div class="competencia-card">
+                <div class="competencia-icon">
+                    <img src="assets/depilacao-icone.png" alt="">
+                </div>
+                <h3>Depilação</h3>
+                <p>Serviço de depilação profissional com técnicas que garantem conforto e resultado</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cursos e Formação -->
+    <section id="cursos">
+        <h2 class="section-title">Formação Profissional</h2>
+        <div class="cursos-container">
+            <div class="curso-card">
+                <h3>Alongamento de Unhas</h3>
+                <p class="curso-info">2023 & 2024</p>
+                <p class="curso-local">Escola Teruya | Vinny Academy</p>
+            </div>
+            <div class="curso-card">
+                <h3>Designer de Sobrancelhas</h3>
+                <p class="curso-info">2022</p>
+                <p class="curso-local">Escola Teruya</p>
+            </div>
+            <div class="curso-card">
+                <h3>Spa dos Pés</h3>
+                <p class="curso-info">2022</p>
+                <p class="curso-local">Studio Patricia Ramos</p>
+            </div>
+            <div class="curso-card">
+                <h3>Bronzeamento Artificial</h3>
+                <p class="curso-info">2025</p>
+                <p class="curso-local">Sabrina Martins</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <h2 class="section-title">Entre em Contato</h2>
+        <div class="contato-content">
+            <p>
+                Agende seu horário e venha se cuidar!
+            </p>
+            <div class="contato-info">
+                <p class="contato-item">
+                    📍 Suzano - SP
+                </p>
+            </div>
+            <div class="social-links">
+                <a href="https://instagram.com/line.f.nails" target="_blank" class="social-link" title="Instagram">
+                    <img src="assets/instagram-icone.png" alt="icone Instagram">
+                </a>
+                <a href="https://wa.me/5511994137845" target="_blank" class="social-link" title="WhatsApp">
+                    <img src="assets/whatsapp-icone.png" alt="icone WhatsApp">
+                </a>
+                <a href="mailto:alinelfmiranda@gmail.com" target="_blank" class="social-link" title="Email">
+                    <img src="assets/email-icone.png" alt="icone Email">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Aline Ferreira - @line.f.nails</p>
+        <p>Todos os direitos reservados</p>
+        <div id="developer-id" style="font-size: 12px; color: #666666; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 auto;">
+            Site feito com ❤️ por:
+            <p>
+                <a href="mailto:kakalp.dev@gmail.com" target="_blank" style="text-decoration: none; color: #666666;">kakalp.dev@gmail.com</a>
+            </p>
+            <span>Contrate seu site <a href="mailto:kakalp.dev@gmail.com" target="_blank" style="text-decoration: none; color: #666666;">aqui</a></span>
+        </div>
+        <div class="atribuicao">
+            <a href="https://www.flaticon.com/br/" title="icones fornecedor">Icones fornecidos por Freepik e Flaticon</a>
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 70;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animação de entrada para os cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplica animação aos cards
+        document.querySelectorAll('.competencia-card, .curso-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
